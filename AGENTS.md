@@ -37,3 +37,14 @@ Opening files via `file://` can break iframe previews and some assets.
 ## Deploy
 
 The site is a Vercel project at the repository root. Static HTML stays in place. `PIXABAY_API_KEY` is a Vercel environment variable, never a value in HTML or client JavaScript. Coverflow 009 calls `/api/search`.
+
+## Verification and guardrails
+
+Before claiming a change is done, prove it with `.cursor/skills/verify-swiper-gallery/SKILL.md` (evidence in `/tmp/verify-swiper-gallery-evidence/`).
+
+| Rule | Enforced by |
+| --- | --- |
+| Every `DEMOS[].file` in `index.html` exists, and every `demos/index_swiper_*.html` is listed in `DEMOS` | `node scripts/check-repo.mjs` (`scripts/check-repo.custom.mjs`), run in CI |
+| Never commit `.env*` (except `.env.example`) or `PIXABAY_API_KEY` | `node scripts/check-repo.mjs` + `.gitignore`, run in CI |
+| Relative asset paths inside individual demos are not machine-checked: several older demos (026, 046, 048) already reference missing files | review only |
+| Coverflow 009 `/api/search` needs `vercel dev`; the static verification server does not run it | say so in the PR (review only) |
