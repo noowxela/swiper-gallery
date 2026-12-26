@@ -1,0 +1,18 @@
+{
+  "app": "swiper-gallery",
+  "defaultPort": 4716,
+  "cwd": ".",
+  "serve": [
+    "python3",
+    "-m",
+    "http.server",
+    "{port}",
+    "--bind",
+    "127.0.0.1"
+  ],
+  "basePath": "/",
+  "readyPath": "/",
+  "readyIncludes": "demoList",
+  "readySelector": "#demoList",
+  "env": {}
+}
